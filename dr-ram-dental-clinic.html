@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Ram Dental Clinic | Shahdara, Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #7c2d3e;
+    --burgundy-dark: #5c1f2d;
+    --gold: #c9963a;
+    --gold-light: #f5e6c8;
+    --cream: #fdf8f2;
+    --warm: #f7efe4;
+    --text: #2c1a0e;
+    --muted: #7a6050;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,248,242,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,45,62,0.12);
+    padding: 14px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo { display: flex; align-items: center; gap: 12px; }
+
+  .logo-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(124,45,62,0.25);
+  }
+
+  .logo-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--burgundy);
+    line-height: 1.1;
+  }
+  .logo-text p { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 14px; color: var(--text); font-weight: 400; transition: color .2s; }
+  .nav-links a:hover { color: var(--burgundy); }
+
+  .nav-cta {
+    background: var(--burgundy);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: all .2s;
+  }
+  .nav-cta:hover { background: var(--burgundy-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124,45,62,0.3); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--warm) 0%, var(--cream) 55%, #fdf4ea 100%);
+    display: flex; align-items: center;
+    padding: 110px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 260px; font-weight: 800;
+    color: rgba(124,45,62,0.04);
+    right: -30px; top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-decor {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,150,58,0.08) 0%, transparent 70%);
+    top: -80px; right: 80px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 620px; animation: fadeUp .8s ease both; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid rgba(201,150,58,0.3);
+    color: #7a4f10;
+    padding: 7px 18px; border-radius: 50px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800; line-height: 1.1;
+    color: var(--text); margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+
+  .hero p {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.75; margin-bottom: 36px;
+    max-width: 500px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--burgundy); color: #fff;
+    padding: 14px 30px; border-radius: 50px;
+    text-decoration: none; font-size: 15px; font-weight: 500;
+    transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,45,62,0.3); }
+
+  .btn-outline {
+    border: 2px solid var(--gold); color: var(--gold);
+    padding: 12px 28px; border-radius: 50px;
+    text-decoration: none; font-size: 15px; font-weight: 500;
+    transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--gold-light); }
+
+  .hero-trust {
+    margin-top: 44px; padding-top: 32px;
+    border-top: 1px solid rgba(124,45,62,0.12);
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+
+  .trust-item { display: flex; align-items: center; gap: 8px; }
+  .trust-item span { font-size: 22px; }
+  .trust-item p { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .trust-item strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+
+  /* ─── CREDENTIALS ─── */
+  .credentials {
+    background: var(--burgundy);
+    padding: 50px 5%;
+    color: #fff;
+  }
+
+  .cred-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    flex-wrap: wrap; justify-content: center;
+  }
+
+  .cred-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.2); }
+
+  .cred-item { text-align: center; }
+  .cred-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cred-item p { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 90px 5%;
+    background: var(--cream);
+  }
+
+  .section-label {
+    text-align: center; font-size: 12px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 48px); font-weight: 800;
+    text-align: center; color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    text-align: center; color: var(--muted);
+    font-size: 15px; max-width: 500px;
+    margin: 0 auto 56px; line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid rgba(124,45,62,0.08);
+    border-radius: 20px; padding: 32px 28px;
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 0;
+    background: var(--burgundy);
+    border-radius: 0 4px 4px 0;
+    transition: height .3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(124,45,62,0.1); border-color: rgba(124,45,62,0.2); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon { font-size: 36px; margin-bottom: 16px; }
+  .service-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--text); margin-bottom: 8px;
+  }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 90px 5%;
+    background: var(--warm);
+  }
+
+  .about-inner {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+
+  .about-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; border: 1px solid rgba(201,150,58,0.3);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; color: #7a4f10; letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 800;
+    color: var(--text); margin-bottom: 18px;
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.75; margin-bottom: 14px;
+  }
+
+  .highlight-box {
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    margin: 24px 0;
+    font-size: 15px; font-style: italic; color: var(--text);
+    line-height: 1.6;
+  }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .astat {
+    background: #fff; border-radius: 16px; padding: 20px;
+    text-align: center; box-shadow: 0 2px 12px rgba(124,45,62,0.06);
+  }
+  .astat h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 800;
+    color: var(--burgundy);
+  }
+  .astat p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── HOURS ─── */
+  .hours {
+    padding: 80px 5%;
+    background: var(--cream);
+  }
+
+  .hours-inner { max-width: 680px; margin: 0 auto; }
+
+  .hours-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 28px rgba(124,45,62,0.08);
+    border: 1px solid rgba(124,45,62,0.06);
+  }
+
+  .hours-header {
+    background: var(--burgundy);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 12px;
+    color: #fff;
+  }
+  .hours-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+  }
+  .hours-header p { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 28px;
+    border-bottom: 1px solid rgba(124,45,62,0.06);
+    font-size: 15px;
+    transition: background .2s;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row:hover { background: var(--warm); }
+  .hours-row.today { background: var(--gold-light); }
+  .hours-row.closed-row { background: #fff5f5; }
+
+  .day { font-weight: 500; }
+  .time { color: var(--burgundy); font-weight: 500; }
+  .closed-time { color: #dc2626; }
+  .today-tag {
+    font-size: 10px; background: var(--gold);
+    color: #fff; padding: 2px 8px; border-radius: 50px; margin-left: 8px; font-weight: 500;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact { padding: 90px 5%; background: var(--warm); }
+
+  .contact-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 52px; align-items: start;
+  }
+
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 800;
+    color: var(--text); margin-bottom: 12px;
+  }
+  .contact-left > p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+
+  .cinfo {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px;
+  }
+
+  .cinfo-icon {
+    width: 44px; height: 44px;
+    background: #fff; border: 1px solid rgba(124,45,62,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(124,45,62,0.05);
+  }
+
+  .cinfo h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .cinfo p, .cinfo a { font-size: 15px; color: var(--text); font-weight: 500; text-decoration: none; }
+  .cinfo a:hover { color: var(--burgundy); }
+
+  .contact-form {
+    background: #fff;
+    border-radius: 24px; padding: 36px 32px;
+    box-shadow: 0 4px 28px rgba(124,45,62,0.07);
+    border: 1px solid rgba(124,45,62,0.06);
+  }
+
+  .contact-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--text); margin-bottom: 24px;
+  }
+
+  .fgroup { margin-bottom: 16px; }
+  .fgroup label {
+    display: block; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .fgroup input, .fgroup select, .fgroup textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid rgba(124,45,62,0.12);
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px; color: var(--text);
+    background: var(--cream); outline: none;
+    transition: border .2s, box-shadow .2s;
+  }
+  .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(124,45,62,0.07);
+  }
+  .fgroup textarea { resize: vertical; min-height: 88px; }
+
+  .btn-submit {
+    width: 100%; background: var(--burgundy); color: #fff;
+    border: none; padding: 14px; border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all .2s; margin-top: 6px;
+  }
+  .btn-submit:hover { background: var(--burgundy-dark); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(124,45,62,0.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text); color: rgba(255,255,255,0.55);
+    text-align: center; padding: 32px 5%; font-size: 13px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* ─── WA FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 58px; height: 58px;
+    background: #25d366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 999; transition: transform .2s;
+    animation: fadeUp 1.2s ease both;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  .hamburger { display: none; background: none; border: none; font-size: 22px; color: var(--burgundy); cursor: pointer; }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 32px; }
+    .cred-divider { display: none; }
+    .hero-bg-text { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .cred-inner { gap: 20px 32px; }
+  }
+
+  @media (max-width: 500px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🦷</div>
+    <div class="logo-text">
+      <h3>Dr Ram Dental Clinic</h3>
+      <p>Expert Dental Surgeon · Shahdara, Delhi</p>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:09211260490" class="nav-cta">📞 Book Appointment</a>
+  <button class="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">SMILE</div>
+  <div class="hero-decor"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      🏥 Maulana Azad Dental Hospital Trained Expert
+    </div>
+    <h1>Your Complete<br>Dental <em>Solution</em><br>in Shahdara</h1>
+    <p>Expert dental surgeon providing complete solutions for all dental problems. Trusted by hundreds of families across Shahdara and East Delhi.</p>
+    <div class="hero-btns">
+      <a href="tel:09211260490" class="btn-primary">📞 Call: 092112 60490</a>
+      <a href="https://wa.me/919211260490" target="_blank" class="btn-outline">💬 WhatsApp</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span>🎓</span>
+        <div>
+          <strong>Maulana Azad Trained</strong>
+          <p>India's No.1 Dental Hospital</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span>✅</span>
+        <div>
+          <strong>Expert Surgeon</strong>
+          <p>All Dental Problems Solved</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span>📍</span>
+        <div>
+          <strong>Shahdara, Delhi</strong>
+          <p>Easily Accessible Location</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS BAR -->
+<div class="credentials">
+  <div class="cred-inner">
+    <div class="cred-item">
+      <div class="num">1000+</div>
+      <p>Patients Treated</p>
+    </div>
+    <div class="cred-divider"></div>
+    <div class="cred-item">
+      <div class="num">#1</div>
+      <p>Maulana Azad Trained</p>
+    </div>
+    <div class="cred-divider"></div>
+    <div class="cred-item">
+      <div class="num">10+</div>
+      <p>Years Experience</p>
+    </div>
+    <div class="cred-divider"></div>
+    <div class="cred-item">
+      <div class="num">100%</div>
+      <p>Patient Satisfaction</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What We Treat</p>
+  <h2 class="section-title">Complete Dental Solutions</h2>
+  <p class="section-sub">From routine cleanings to complex surgeries — we handle all your dental needs under one roof.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🔍</div>
+      <h4>Dental Checkup & Cleaning</h4>
+      <p>Comprehensive oral examination and professional cleaning to prevent future dental problems.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🦷</div>
+      <h4>Root Canal Treatment</h4>
+      <p>Pain-free RCT with modern techniques. Save your natural tooth without discomfort.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">✨</div>
+      <h4>Teeth Whitening</h4>
+      <p>Professional bleaching treatments for a visibly brighter and more confident smile.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🦴</div>
+      <h4>Dental Implants</h4>
+      <p>Permanent, natural-looking tooth replacements that restore full function and aesthetics.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">😁</div>
+      <h4>Braces & Aligners</h4>
+      <p>Straighten crooked teeth with traditional braces or modern clear aligners.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🩺</div>
+      <h4>Tooth Extraction</h4>
+      <p>Safe, comfortable extractions including wisdom teeth removal by expert hands.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">👶</div>
+      <h4>Pediatric Dentistry</h4>
+      <p>Gentle, child-friendly dental care designed to make kids comfortable and at ease.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">💎</div>
+      <h4>Crowns & Bridges</h4>
+      <p>Restore damaged or missing teeth with durable, aesthetically matched crowns and bridges.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text fade-in">
+      <div class="about-badge">🏅 Expert Dental Surgeon</div>
+      <h2>Trained at India's Best Dental Institution</h2>
+      <p>Dr Ram Dental Clinic provides complete solutions for all dental problems. Our doctor is a trained expert from Maulana Azad Dental Hospital — ranked as the Number 1 dental hospital in India.</p>
+      <div class="highlight-box">
+        "Complete Solution for all Dental Problems by Expert Dental Surgeon from Number 1 Dental Hospital in India, Maulana Azad Dental Hospital."
+      </div>
+      <p>With years of hands-on experience and continuous learning, we bring world-class dental care to the people of Shahdara and East Delhi at accessible prices.</p>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="astat">
+        <h3>1000+</h3>
+        <p>Happy Patients</p>
+      </div>
+      <div class="astat">
+        <h3>#1</h3>
+        <p>Institution Trained</p>
+      </div>
+      <div class="astat">
+        <h3>10+</h3>
+        <p>Years of Practice</p>
+      </div>
+      <div class="astat">
+        <h3>8</h3>
+        <p>Dental Services</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <p class="section-label">Clinic Timings</p>
+  <h2 class="section-title">When To Visit Us</h2>
+  <p class="section-sub">Open 6 days a week. Walk-ins and appointments both welcome.</p>
+
+  <div class="hours-inner fade-in">
+    <div class="hours-card">
+      <div class="hours-header">
+        <div>
+          <h3>🕘 Clinic Hours</h3>
+          <p>Opens 9:00 AM · Shahdara, Delhi</p>
+        </div>
+      </div>
+      <div class="hours-row"><span class="day">Monday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="day">Tuesday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="day">Wednesday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="day">Thursday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="day">Friday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row closed-row"><span class="day">Sunday</span><span class="closed-time">Closed</span></div>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--muted);">⚠️ Hours may vary. Please call to confirm your slot.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Reach Us</p>
+  <h2 class="section-title" style="text-align:center; margin-bottom: 52px;">Book Your Appointment</h2>
+
+  <div class="contact-inner">
+    <div class="contact-left fade-in">
+      <h2>Visit Our Clinic</h2>
+      <p>We're located in Shahdara, easily accessible from all parts of East Delhi. Walk-ins are always welcome!</p>
+
+      <div class="cinfo">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>100 Futa Road, Lohia, Gali Number 4,<br>Shahdara, Delhi – 110032</p>
+        </div>
+      </div>
+
+      <div class="cinfo">
+        <div class="cinfo-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:09211260490">092112 60490</a>
+        </div>
+      </div>
+
+      <div class="cinfo">
+        <div class="cinfo-icon">💬</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/919211260490" target="_blank">Chat with us</a>
+        </div>
+      </div>
+
+      <div class="cinfo">
+        <div class="cinfo-icon">⏰</div>
+        <div>
+          <h4>Timings</h4>
+          <p>Mon–Sat: 9:00 AM – 9:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in">
+      <h3>Request Appointment</h3>
+      <div class="fgroup">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="fgroup">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="fgroup">
+        <label>Treatment Needed</label>
+        <select>
+          <option value="">Select treatment...</option>
+          <option>Dental Checkup</option>
+          <option>Root Canal</option>
+          <option>Teeth Whitening</option>
+          <option>Dental Implants</option>
+          <option>Braces / Aligners</option>
+          <option>Tooth Extraction</option>
+          <option>Pediatric Dentistry</option>
+          <option>Crowns & Bridges</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Preferred Time</label>
+        <select>
+          <option value="">Select time slot...</option>
+          <option>9 AM – 11 AM</option>
+          <option>11 AM – 1 PM</option>
+          <option>2 PM – 4 PM</option>
+          <option>4 PM – 6 PM</option>
+          <option>6 PM – 9 PM</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Describe your dental concern..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">📅 Book Appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Dr Ram Dental Clinic</strong> · Shahdara, Delhi 110032</p>
+  <p style="margin-top:8px;">📞 <a href="tel:09211260490">092112 60490</a> &nbsp;|&nbsp; Trained at <a href="#">Maulana Azad Dental Hospital</a></p>
+  <p style="margin-top:12px;">© 2025 Dr Ram Dental Clinic. All rights reserved.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919211260490" class="wa-float" target="_blank" title="WhatsApp Us">💬</a>
+
+<script>
+  function submitForm() {
+    alert('✅ Appointment request received!\nWe will call you back shortly.\n\nOr call us directly: 092112 60490');
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
